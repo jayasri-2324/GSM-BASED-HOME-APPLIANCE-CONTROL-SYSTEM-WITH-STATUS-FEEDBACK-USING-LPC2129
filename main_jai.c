@@ -16,8 +16,6 @@
 
 #define b 1<<27
 
-
-
 void my_isr(void) __irq
 
 {
@@ -46,7 +44,6 @@ void my_isr(void) __irq
 	lcd_str("buzzer : off");
 
 
-
 	ms_delay(200);
 
 	EXTINT=1<<0;
@@ -54,9 +51,7 @@ void my_isr(void) __irq
 	VICVectAddr=0;
 }
 
-
 int main()
-
 {
 
     char s[100];
@@ -93,8 +88,6 @@ int main()
 
 	ms_delay(2000);
 
-
-
 	// lcd configuration
 
   	lcd_command(0x01);
@@ -114,7 +107,6 @@ int main()
 	lcd_command(0xd4);
 
 	lcd_str("buzzer : off");
-
 
 
 	VICIntSelect=0;
@@ -359,7 +351,6 @@ int main()
 			}
 		}
    }
-
 }
 
 
