@@ -51,7 +51,7 @@ flowchart LR
 | 0 | 0 | OFF |
 | 0 | 1 | ON |
 | 1 | 0 | RESERVE |
-| 0 | 1 | OFF |
+| 0 | 0 | OFF |
 
 ## 6. SMS Commands
 | Command | Action |
