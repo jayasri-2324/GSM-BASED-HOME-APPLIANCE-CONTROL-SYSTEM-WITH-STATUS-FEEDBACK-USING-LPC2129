@@ -1,13 +1,14 @@
-# GSM Based Home Appliance Control System: Documentation
+# GSM Based Home Appliance Control System:
 
 ## 1. Abstract
-This project controls home appliances remotely through SMS. A GSM modem receives a text message, an LPC2129 (ARM7) microcontroller decodes the command and switches the selected appliance, and a 20x4 LCD displays the live status. A push button gives an instant "all off" function through an external interrupt.
+
+This project enables remote control of home appliances using SMS communication. The GSM modem receives commands sent through a mobile phone, and the LPC2129 (ARM7) microcontroller processes them to control the corresponding appliances. A 20x4 LCD displays the current status of each appliance. Additionally, a push button connected to an external interrupt provides an instant all-off function to switch OFF all appliances simultaneously.
 
 ## 2. Objectives
-- Control appliances from any place that has mobile network coverage
-- Show the status of every appliance on an LCD
-- Reject invalid commands and alert the user by SMS
-- Provide a hardware switch to turn everything off at once
+- Remotely operate home appliances from anywhere with mobile network access.
+- Display the current operating status of all appliances on the LCD.
+- Identify invalid SMS commands and notify the user through an SMS response.
+- Include a manual push button to switch OFF all appliances simultaneously.
 
 ## 3. Components
 | Component | Purpose |
@@ -42,15 +43,15 @@ flowchart LR
 | Reset button (EINT1) | P0.14 |
 | Light 1, Light 2 | P0.17, P0.18 (active low) |
 | Fan (L293D 1A, 2A) | P0.19, P0.20 |
-| Buzzer | P0.21 (active low) |
+| Buzzer | P0.27 (active low) |
 
 ### Fan control (L293D)
 | 1A | 2A | Fan |
 |---|---|---|
-| 0 | 1 | ON |
-| 1 | 1 | OFF |
 | 0 | 0 | OFF |
-| 1 | 0 | Reverse |
+| 0 | 1 | ON |
+| 1 | 0 | RESERVE |
+| 0 | 1 | OFF |
 
 ## 6. SMS Commands
 | Command | Action |
@@ -60,7 +61,7 @@ flowchart LR
 | `fanon` / `fanoff` | Fan ON / OFF |
 | `buzzeron` / `buzzeroff` | Buzzer ON / OFF |
 
-Commands must be lowercase with no spaces. Any other text sends back "Invalid Command is received".
+->Commands must be lowercase with no spaces. Any other text sends back "Invalid Command is received".
 
 ## 7. Working
 1. **Start-up:** GPIO, UART0 (9600 baud), LCD and the external interrupt are initialised. All appliances start OFF.
@@ -102,16 +103,18 @@ flowchart TD
 Every appliance responded correctly to its SMS command, the LCD showed the matching status, invalid commands produced the alert SMS, and the reset button turned all appliances off.
 
 ## 11. Applications
-- Home automation
-- Remote control of pumps and motors in farming
-- Office and shop appliance control
+- Smart home automation and appliance management.
+- Remote operation of agricultural pumps and motors.
+- Wireless control of electrical appliances in offices and commercial shops.
+- Remote monitoring and control of industrial equipment.
+- Electrical appliance management in schools, hospitals, and other institutions.
 
 ## 12. Future Scope
-- Accept commands only from authorised numbers
-- Send a confirmation SMS after each command
-- Control more appliances through a relay board
-- Fan speed control using PWM
-- Sensor alerts for temperature, gas or fire
+- Restrict appliance control to registered mobile numbers for secure access.
+- Provide SMS notifications to confirm the execution of each command.
+- Expand appliance control by integrating additional relays.
+- Implement PWM-based fan speed regulation.
+- Integrate temperature, gas, and fire sensors to generate safety alerts.
 
 ## 13. Conclusion
-The system lets the user switch lights, a fan and a buzzer from anywhere using only SMS, with no internet needed. It is low cost and easy to extend with more appliances.
+This system enables users to remotely operate lights, a fan, and a buzzer through SMS commands without requiring an internet connection. It offers a cost-effective solution for home automation and can be easily expanded to support additional appliances.
